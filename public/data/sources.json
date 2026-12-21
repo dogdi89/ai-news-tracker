@@ -1,0 +1,222 @@
+[
+  {
+    "id": "antigravity",
+    "kind": "Releases",
+    "tool": "Antigravity",
+    "url": "https://antigravity.google/docs/changelog/",
+    "frequency": "Every 6 hours"
+  },
+  {
+    "id": "cursor",
+    "kind": "Releases",
+    "tool": "Cursor",
+    "url": "https://cursor.com/changelog",
+    "frequency": "Every 6 hours"
+  },
+  {
+    "id": "claude",
+    "kind": "Releases",
+    "tool": "Claude Code",
+    "url": "https://github.com/anthropics/claude-code/releases",
+    "frequency": "Every 6 hours"
+  },
+  {
+    "id": "gemini",
+    "kind": "Releases",
+    "tool": "Gemini",
+    "url": "https://blog.google/products-and-platforms/products/gemini/",
+    "frequency": "Every 12 hours"
+  },
+  {
+    "id": "chatgpt",
+    "kind": "Releases",
+    "tool": "ChatGPT",
+    "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+    "frequency": "Every 12 hours"
+  },
+  {
+    "id": "v0",
+    "kind": "Releases",
+    "tool": "v0",
+    "url": "https://v0.app/changelog",
+    "frequency": "Every 6 hours"
+  },
+  {
+    "id": "windsurf",
+    "kind": "Windsurf → Devin Desktop",
+    "tool": "Windsurf",
+    "url": "https://docs.devin.ai/desktop/changelog",
+    "frequency": "Every 12 hours"
+  },
+  {
+    "id": "ollama",
+    "kind": "Releases",
+    "tool": "Ollama",
+    "url": "https://github.com/ollama/ollama/releases",
+    "frequency": "Every 12 hours"
+  },
+  {
+    "id": "gemini-cli",
+    "kind": "Releases",
+    "tool": "Gemini CLI",
+    "url": "https://github.com/google-gemini/gemini-cli/releases",
+    "frequency": "Every 6 hours"
+  },
+  {
+    "id": "codex-cli",
+    "kind": "Releases",
+    "tool": "Codex CLI",
+    "url": "https://github.com/openai/codex/releases",
+    "frequency": "Every 6 hours"
+  },
+  {
+    "id": "copilot-cli",
+    "kind": "Releases",
+    "tool": "Copilot CLI",
+    "url": "https://github.com/github/copilot-cli/releases",
+    "frequency": "Every 6 hours"
+  },
+  {
+    "id": "opencode",
+    "kind": "Releases",
+    "tool": "OpenCode",
+    "url": "https://github.com/anomalyco/opencode/releases",
+    "frequency": "Every 6 hours"
+  },
+  {
+    "id": "cline",
+    "kind": "Releases",
+    "tool": "Cline",
+    "url": "https://github.com/cline/cline/releases",
+    "frequency": "Every 6 hours"
+  },
+  {
+    "id": "codex-reset",
+    "kind": "Independent reset tracker",
+    "tool": "Codex CLI",
+    "url": "https://codexresettracker.com/",
+    "frequency": "Every 5 minutes",
+    "note": "Codex Reset Tracker; confirmation cross-checked with NextReset."
+  },
+  {
+    "id": "antigravity-reset",
+    "kind": "Independent reset tracker",
+    "tool": "Antigravity",
+    "url": "https://www.geminireset.net/antigravity-reset/",
+    "frequency": "Every 5 minutes",
+    "note": "GeminiReset.net, CC BY 4.0: https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "id": "antigravity-plans",
+    "kind": "Plans & limits",
+    "tool": "Antigravity",
+    "url": "https://antigravity.google/docs/plans/",
+    "frequency": "Every 24 hours"
+  },
+  {
+    "id": "chatgpt-plans",
+    "kind": "Plans & limits",
+    "tool": "ChatGPT",
+    "url": "https://chatgpt.com/pricing",
+    "frequency": "Every 24 hours"
+  },
+  {
+    "id": "claude-plans",
+    "kind": "Plans & limits",
+    "tool": "Claude Code",
+    "url": "https://claude.com/pricing",
+    "frequency": "Every 24 hours"
+  },
+  {
+    "id": "qwen-code",
+    "kind": "Releases",
+    "tool": "Qwen Code",
+    "url": "https://github.com/QwenLM/qwen-code/releases",
+    "frequency": "Every 6 hours"
+  },
+  {
+    "id": "openhands",
+    "kind": "Releases",
+    "tool": "OpenHands",
+    "url": "https://github.com/OpenHands/OpenHands/releases",
+    "frequency": "Every 6 hours"
+  },
+  {
+    "id": "copilot-prices",
+    "kind": "Structured plan prices",
+    "tool": "Copilot CLI",
+    "url": "https://github.com/features/copilot/plans",
+    "frequency": "Every 24 hours",
+    "priceCoverage": "Observed USD per-user monthly prices for Pro and Pro+ only; other plans, currencies and usage limits are not covered."
+  },
+  {
+    "id": "status-openai",
+    "tool": "Codex CLI",
+    "url": "https://status.openai.com/",
+    "kind": "Public service status",
+    "frequency": "Every 5 minutes"
+  },
+  {
+    "id": "status-claude",
+    "tool": "Claude Code",
+    "url": "https://status.claude.com/",
+    "kind": "Public service status",
+    "frequency": "Every 5 minutes"
+  },
+  {
+    "id": "status-copilot",
+    "tool": "Copilot CLI",
+    "url": "https://www.githubstatus.com/",
+    "kind": "Public service status",
+    "frequency": "Every 5 minutes"
+  },
+  {
+    "id": "status-gemini",
+    "tool": "Gemini",
+    "url": "https://www.google.com/appsstatus/dashboard/",
+    "kind": "Public service status",
+    "frequency": "Every 5 minutes"
+  },
+  {
+    "id": "goose",
+    "tool": "Goose",
+    "url": "https://github.com/aaif-goose/goose/releases",
+    "kind": "Releases",
+    "frequency": "Every 6 hours"
+  },
+  {
+    "id": "kilocode",
+    "tool": "Kilo Code",
+    "url": "https://github.com/Kilo-Org/kilocode/releases",
+    "kind": "Releases",
+    "frequency": "Every 6 hours"
+  },
+  {
+    "id": "mistral-vibe",
+    "tool": "Mistral Vibe",
+    "url": "https://github.com/mistralai/mistral-vibe/releases",
+    "kind": "Releases",
+    "frequency": "Every 6 hours"
+  },
+  {
+    "id": "comfyui",
+    "tool": "ComfyUI",
+    "url": "https://github.com/Comfy-Org/ComfyUI/releases",
+    "kind": "Releases",
+    "frequency": "Every 6 hours"
+  },
+  {
+    "id": "zed",
+    "tool": "Zed",
+    "url": "https://github.com/zed-industries/zed/releases",
+    "kind": "Releases",
+    "frequency": "Every 6 hours"
+  },
+  {
+    "id": "deepseek",
+    "tool": "DeepSeek",
+    "url": "https://api-docs.deepseek.com/updates/",
+    "kind": "Releases",
+    "frequency": "Every 12 hours"
+  }
+]

@@ -1,0 +1,30 @@
+[Unit]
+Description=AI Radar Telegram reset watcher
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=ai-radar
+Group=ai-radar
+WorkingDirectory=/opt/ai-radar
+EnvironmentFile=/etc/ai-radar.env
+Environment=AI_RADAR_STATE_DIR=/var/lib/ai-radar/alerts
+StateDirectory=ai-radar
+StateDirectoryMode=0700
+UMask=0077
+# This feed directory is exclusive to this service. systemd stops its entire
+# control group before restarting, so only its stale sync lock is removed.
+ExecStartPre=/usr/bin/mkdir -p /var/lib/ai-radar/feed
+ExecStartPre=/usr/bin/rm -f /var/lib/ai-radar/feed/.sync.lock
+ExecStart=/usr/bin/npm run sync -- --watch --telegram-alerts --output-dir /var/lib/ai-radar/feed
+Restart=on-failure
+RestartSec=15
+KillMode=control-group
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

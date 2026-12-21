@@ -1,0 +1,12 @@
+name = "ai-news-tracker"
+main = "deploy/worker.ts"
+compatibility_date = "2026-01-01"
+
+[assets]
+directory = ".deploy-build/REPLACE_WITH_BUILD_DIRECTORY/out"
+binding = "ASSETS"
+run_worker_first = ["/feed.xml", "/data/feed.json"]
+
+[[kv_namespaces]]
+binding = "RADAR_SNAPSHOT"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"

@@ -1,0 +1,13 @@
+node_modules
+.next
+.env*
+!.env.example
+.local/
+.deploy-build/
+.wrangler/
+wrangler.local.toml
+*.tsbuildinfo
+*.tar.gz
+public/data/feed.json
+public/data/.sync.lock
+public/data/.feed-*.tmp
