@@ -8,7 +8,6 @@ import {
   Undo2,
   X,
 } from "lucide-react";
-import { allSignals } from "@/components/brand-icon";
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
@@ -21,6 +20,13 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import type { TimeSort } from "@/lib/feed-time";
+
+const signalFilters = [
+  { value: "New Feature", label: "New Feature", className: "filter-2", dot: true },
+  { value: "Critical", label: "Critical", className: "filter-3", dot: true },
+  { value: "Resets", label: "Reset reports", className: "reset-filter", dot: false },
+  { value: "All", label: "All", className: "filter-0", dot: false },
+] as const;
 
 export function FeedControls({
   sample,
@@ -108,24 +114,20 @@ export function FeedControls({
       )}
 
       <div className="filters sticky-filters" role="group" aria-label="Signal filters">
-        {["All", "Resets", ...allSignals.slice(1)].map((s) => (
+        {signalFilters.map((filter) => (
           <button
             type="button"
-            key={s}
-            aria-pressed={signal === s}
-            className={`${signal === s ? "active" : ""} ${
-              s === "Resets"
-                ? "reset-filter"
-                : "filter-" + allSignals.findIndex((tag) => tag === s)
-            }`}
-            onClick={() => onSelectSignal(s)}
+            key={filter.value}
+            aria-pressed={signal === filter.value}
+            className={`${signal === filter.value ? "active" : ""} ${filter.className}`}
+            onClick={() => onSelectSignal(filter.value)}
           >
-            {s === "Resets" ? (
+            {filter.value === "Resets" ? (
               <RotateCcw size={13} aria-hidden="true" />
             ) : (
-              s !== "All" && <i aria-hidden="true" />
+              filter.dot && <i aria-hidden="true" />
             )}
-            <span>{s === "Resets" ? "Reset reports" : s}</span>
+            <span>{filter.label}</span>
           </button>
         ))}
       </div>
