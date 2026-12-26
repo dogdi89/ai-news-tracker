@@ -2,9 +2,12 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import type { FeedItem } from "../types/radar";
 import {
+  buildFeedGroups,
   groupFeed,
   matchesFeedSearch,
   parseReadIds,
+  partitionReadingFeed,
+  pruneKnownIds,
   toggleReadId,
   markVisibleRead,
   resetAuthor,
@@ -115,4 +118,48 @@ test("read state is immutable, toggleable, and bulk marking affects visible item
   assert.equal(unread.has("existing"), true);
   assert.deepEqual(parseReadIds(["1", "1", "", 3, "2"]), ["1", "2"]);
   assert.deepEqual(parseReadIds(null), []);
+});
+
+test("unread updates are one global time-sorted list, separate from grouped read updates", () => {
+  const older = { ...base, id: "older", publishedAt: "2026-12-18T01:00:00Z", signal: "Critical" as const };
+  const newer = { ...base, id: "newer", tool: "Gemini" as const, publishedAt: "2026-12-18T20:00:00Z" };
+  const read = { ...base, id: "read", publishedAt: "2026-12-18T23:00:00Z" };
+  const ids = new Set(["read"]);
+  const input = [older, read, newer];
+  const result = partitionReadingFeed(input, ids, "published");
+  assert.deepEqual(result.unread.map(i => i.id), ["newer", "older"]);
+  assert.deepEqual(result.read.map(i => i.id), ["read"]);
+  const next = partitionReadingFeed(input, toggleReadId(ids, "newer"), "published");
+  assert.deepEqual(next.unread.map(i => i.id), ["older"]);
+  assert.deepEqual(next.read.map(i => i.id), ["read", "newer"]);
+  assert.deepEqual(input.map(i => i.id), ["older", "read", "newer"]);
+  assert.equal(partitionReadingFeed(input, markVisibleRead(ids, input), "published").unread.length, 0);
+  assert.deepEqual(partitionReadingFeed([
+    {...older, detectedAt: "2026-12-19T10:00:00Z"},
+    {...newer, detectedAt: "2026-12-19T09:00:00Z"},
+  ], ids, "detected").unread.map(i => i.id), ["older", "newer"]);
+});
+
+test("importance sorting and release grouping apply consistently to unread updates", () => {
+  const critical = { ...base, id: "crit", publishedAt: "2026-12-18T01:00:00Z", signal: "Critical" as const };
+  const feature = { ...base, id: "feat", publishedAt: "2026-12-18T20:00:00Z", signal: "New Feature" as const };
+  const sameRelease = { ...base, id: "feat2", publishedAt: "2026-12-18T19:00:00Z", signal: "New Feature" as const };
+
+  const importanceOrdered = partitionReadingFeed([feature, critical, sameRelease], new Set(), "published", true);
+  assert.deepEqual(importanceOrdered.unread.map((i) => i.id), ["crit", "feat", "feat2"]);
+
+  const groupedByDefault = buildFeedGroups([feature, critical, sameRelease], "published", false);
+  assert.equal(groupedByDefault.length, 1);
+  assert.deepEqual(groupedByDefault[0].items.map((i) => i.id), ["feat", "crit", "feat2"]);
+
+  const groupedByImportance = buildFeedGroups(importanceOrdered.unread, "published", true);
+  assert.equal(groupedByImportance.length, 2);
+  assert.deepEqual(groupedByImportance[0].items.map((i) => i.id), ["crit"]);
+  assert.deepEqual(groupedByImportance[1].items.map((i) => i.id), ["feat", "feat2"]);
+});
+
+test("pruneKnownIds retains only IDs present in a non-empty feed", () => {
+  const stored = new Set(["a", "stale", "b"]);
+  assert.deepEqual([...pruneKnownIds(stored, [{ id: "b" }, { id: "c" }])], ["b"]);
+  assert.deepEqual([...pruneKnownIds(stored, [])], ["a", "stale", "b"]);
 });

@@ -1,6 +1,8 @@
 import type { FeedItem } from "@/types/radar";
 import { normalizeSearch } from "./search";
 import { companyByTool } from "./companies";
+import { groupDate, sortByTime, type TimeSort } from "./feed-time";
+import { importance } from "./feed-quality";
 
 export interface FeedGroup {
   key: string;
@@ -141,6 +143,54 @@ export function groupFeed(
   }
   return groups;
 }
+/** Partition filtered updates into unread and read, respecting time and optional importance order. */
+export function partitionReadingFeed(
+  items: FeedItem[],
+  readIds: ReadonlySet<string>,
+  timeSort: TimeSort,
+  byImportance = false,
+) {
+  return {
+    unread: sortByTime(
+      items.filter((item) => !readIds.has(item.id)),
+      timeSort,
+      byImportance,
+    ),
+    read: items.filter((item) => readIds.has(item.id)),
+  };
+}
+
+/** Group updates by date, release, duplicate sources, and optional importance tier. */
+export function buildFeedGroups(
+  items: FeedItem[],
+  timeSort: TimeSort,
+  byImportance: boolean,
+): FeedGroup[] {
+  if (!byImportance) {
+    return groupFeed(items, (item) => groupDate(item, timeSort));
+  }
+  return [3, 2, 1, 0].flatMap((rank) =>
+    groupFeed(
+      items.filter((item) => importance(item) === rank),
+      (item) => groupDate(item, timeSort),
+    ),
+  );
+}
+
+/** Remove read IDs that are no longer present in a non-empty live feed. */
+export function pruneKnownIds(
+  current: ReadonlySet<string>,
+  items: readonly Pick<FeedItem, "id">[],
+): Set<string> {
+  if (!items.length || !current.size) return new Set(current);
+  const known = new Set(items.map((item) => item.id));
+  const next = new Set<string>();
+  for (const id of current) {
+    if (known.has(id)) next.add(id);
+  }
+  return next;
+}
+
 export function parseReadIds(value: unknown): string[] {
   return Array.isArray(value)
     ? [

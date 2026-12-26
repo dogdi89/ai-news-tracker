@@ -57,6 +57,26 @@ export function isFresh(service: ServiceStatus, now: number) {
     service.level !== "unknown"
   );
 }
+
+/** Summarize active issues vs unknown/stale service states for the status header. */
+export function summarizeServices(services: ServiceStatus[], now: number) {
+  const issues = services.filter(
+    (s) =>
+      isFresh(s, now) &&
+      ["degraded", "outage", "maintenance"].includes(s.level),
+  ).length;
+  const unknown = services.filter(
+    (s) => !isFresh(s, now) || s.level === "unknown",
+  ).length;
+  const label =
+    [
+      issues ? `${issues} active ${issues === 1 ? "issue" : "issues"}` : "",
+      unknown ? `${unknown} status unknown` : "",
+    ]
+      .filter(Boolean)
+      .join(" · ") || "No active issues reported";
+  return { issues, unknown, label };
+}
 export type AlertBaseline = Record<
   string,
   Record<string, "active" | "resolved">

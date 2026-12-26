@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import type { ServiceStatus } from "../types/radar";
-import { isFresh } from "../lib/service-view";
+import { isFresh, summarizeServices } from "../lib/service-view";
 import {
   disableServiceAlerts,
   enableServiceAlerts,
@@ -44,11 +44,7 @@ export function ServiceMonitor({
     return () => window.removeEventListener("storage", restore);
   }, []);
   if (!services.length) return null;
-  const issues = services.filter(
-    (s) =>
-      !isFresh(s, now) ||
-      !["operational", "no_active_reported"].includes(s.level),
-  ).length;
+  const { issues, unknown, label: summaryText } = summarizeServices(services, now);
   async function toggle() {
     try {
       if (enabled) {
@@ -75,8 +71,8 @@ export function ServiceMonitor({
     <details className="service-panel">
       <summary>
         <span>Service status</span>
-        <span className={issues ? "service-attention" : "service-healthy"}>
-          {issues ? `${issues} need attention` : "No active issues reported"}
+        <span className={issues || unknown ? "service-attention" : "service-healthy"}>
+          {summaryText}
         </span>
       </summary>
       <div className="service-panel-body">

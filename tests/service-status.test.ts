@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { parseService } from "../lib/service-status";
-import { baselineServices, serviceChanges, isFresh } from "../lib/service-view";
+import { baselineServices, serviceChanges, isFresh, statusCatalog, summarizeServices } from "../lib/service-view";
 import { intervals } from "../lib/personal-reminders";
 import type { FeedItem, ServiceStatus } from "../types/radar";
 const at = "2026-01-02T00:00:00.000Z",
@@ -273,4 +273,31 @@ test("personal reminders notify only due opted-in values and persist deduplicati
       else Reflect.deleteProperty(globalThis, key);
     });
   }
+});
+
+test("summarizeServices distinguishes active issues from stale or unknown services", () => {
+  const now = Date.parse("2026-12-26T00:00:00Z");
+  const fresh = new Date(now - 60_000).toISOString();
+  const stale = new Date(now - 30 * 60_000).toISOString();
+  assert.deepEqual(
+    summarizeServices(
+      [
+        { ...statusCatalog[0], level: "operational", lastSuccess: fresh },
+        { ...statusCatalog[1], level: "degraded", lastSuccess: fresh },
+        { ...statusCatalog[2], level: "operational", lastSuccess: stale },
+      ],
+      now,
+    ),
+    { issues: 1, unknown: 1, label: "1 active issue · 1 status unknown" },
+  );
+  assert.deepEqual(
+    summarizeServices(
+      [
+        { ...statusCatalog[0], level: "operational", lastSuccess: fresh },
+        { ...statusCatalog[1], level: "no_active_reported", lastSuccess: fresh },
+      ],
+      now,
+    ),
+    { issues: 0, unknown: 0, label: "No active issues reported" },
+  );
 });
